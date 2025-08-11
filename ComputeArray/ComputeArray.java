@@ -2,6 +2,9 @@
 public class ComputeArray {
 
     public static int[] computeArray(int[] array) {
+        if (array == null) {
+            return array;
+        }
         for (int i = 0; i < array.length; i++) {
             int val = array[i];
             int mod = val % 3;
