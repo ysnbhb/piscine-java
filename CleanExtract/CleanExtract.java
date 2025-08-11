@@ -1,4 +1,3 @@
-
 public class CleanExtract {
 
     public static String extract(String s) {
@@ -6,25 +5,32 @@ public class CleanExtract {
         if (res.length <= 1) {
             return s;
         }
-        String finale = clean(res[0].trim());
+
+        StringBuilder finale = new StringBuilder(clean(res[0].trim()));
+
         for (int i = 1; i < res.length; i++) {
             String r = res[i].trim();
             if (r.startsWith(".")) {
-                finale += clean(r);
+                finale.append(clean(r));
             } else {
                 String[] all = r.split(" ");
                 for (String elem : all) {
                     if (elem.startsWith(".")) {
-                        finale += clean(elem) + " ";
+                        finale.append(" ").append(clean(elem));
                     }
                 }
             }
         }
-        if (finale.startsWith(".")) {
-            finale = finale.substring(1, s.length());
 
+        String result = finale.toString();
+
+        // Remove leading dot if present
+        if (result.startsWith(".")) {
+            result = result.substring(1);
         }
-        return finale.replace("  ", " ").trim();
+
+        // Replace multiple spaces with a single space and trim
+        return result.replaceAll("\\s+", " ").trim();
     }
 
     static String clean(String s) {
@@ -32,7 +38,7 @@ public class CleanExtract {
             s = s.substring(0, s.length() - 1);
         }
         if (s.startsWith(".")) {
-            s = s.substring(1, s.length());
+            s = s.substring(1);
         }
         return s;
     }
