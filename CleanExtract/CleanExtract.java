@@ -20,7 +20,11 @@ public class CleanExtract {
                 }
             }
         }
-        return clean(finale.replace("  ", " ").trim());
+        if (finale.startsWith(".")) {
+            finale = finale.substring(1, s.length());
+
+        }
+        return finale.replace("  ", " ").trim();
     }
 
     static String clean(String s) {
