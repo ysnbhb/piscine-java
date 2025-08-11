@@ -10,7 +10,7 @@ public class CleanExtract {
         for (int i = 1; i < res.length; i++) {
             String r = res[i].trim();
             if (r.startsWith(".")) {
-                finale += clean(r) + " ";
+                finale += clean(r);
             } else {
                 String[] all = r.split(" ");
                 for (String elem : all) {
