@@ -6,7 +6,7 @@ public class CleanExtract {
         if (res.length == 0) {
             return s;
         }
-        String finale = res[0].trim();
+        String finale = clean(res[0]);
         for (int i = 1; i < res.length; i++) {
             String r = res[i].trim();
             if (r.startsWith(".")) {
@@ -24,6 +24,7 @@ public class CleanExtract {
     }
 
     static String clean(String s) {
+        s = s.trim();
         if (s.endsWith(".")) {
             s = s.substring(0, s.length() - 1);
         }
