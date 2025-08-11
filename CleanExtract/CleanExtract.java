@@ -10,6 +10,10 @@ public class CleanExtract {
         String finale = clean(res[0].trim());
         for (int i = 1; i < res.length; i++) {
             String r = res[i].trim();
+            if (r.equals(".")) {
+                finale += " ";
+                continue;
+            }
             if (r.startsWith(".")) {
                 finale += clean(r);
             } else {
