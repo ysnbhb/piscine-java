@@ -4,7 +4,7 @@ public class CleanExtract {
         System.out.println(s);
         String[] res = s.split("\\|");
         if (res.length <= 1) {
-            return s;
+            return clean(s.trim());
         }
 
         StringBuilder finale = new StringBuilder(clean(res[0].trim()));
