@@ -1,6 +1,7 @@
 public class CleanExtract {
 
     public static String extract(String s) {
+        System.out.println(s);
         String[] res = s.split("\\|");
         if (res.length <= 1) {
             return s;
