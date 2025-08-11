@@ -6,7 +6,7 @@ public class CleanExtract {
         if (res.length <= 1) {
             return s;
         }
-        String finale = clean(res[0]) + " ";
+        String finale = clean(res[0].trim());
         for (int i = 1; i < res.length; i++) {
             String r = res[i].trim();
             if (r.startsWith(".")) {
@@ -20,7 +20,7 @@ public class CleanExtract {
                 }
             }
         }
-        return finale;
+        return finale.replace("  ", " ");
     }
 
     static String clean(String s) {
@@ -30,7 +30,6 @@ public class CleanExtract {
         if (s.startsWith(".")) {
             s = s.substring(1, s.length());
         }
-        s = s.trim();
         return s;
     }
 }
