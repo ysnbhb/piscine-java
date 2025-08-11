@@ -24,16 +24,13 @@ public class CleanExtract {
     }
 
     static String clean(String s) {
-        s = s.trim();
         if (s.endsWith(".")) {
             s = s.substring(0, s.length() - 1);
         }
         if (s.startsWith(".")) {
             s = s.substring(1, s.length());
         }
-
-        // for (String elem : s.chars()) {
-        // }
+        s = s.trim();
         return s;
     }
 }
