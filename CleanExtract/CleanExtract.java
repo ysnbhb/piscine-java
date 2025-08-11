@@ -7,9 +7,9 @@ public class CleanExtract {
         if (res.length <= 1) {
             return clean(s);
         }
-        String finale = clean(res[0].trim());
+        String finale = clean(res[0].replaceAll("^\\s+", ""));
         for (int i = 1; i < res.length; i++) {
-            String r = res[i].trim();
+            String r = res[i].replaceAll("^\\s+", "");
             if (r.equals(".")) {
                 finale += " ";
                 continue;
@@ -29,16 +29,19 @@ public class CleanExtract {
             finale = finale.substring(1, s.length());
 
         }
-        return finale.replace("  ", " ").trim();
+        return finale.replace("  ", " ").replace("..", ".").trim();
     }
 
     static String clean(String s) {
+        if (s.equals("...")) {
+            return  ".";
+        }
         if (s.endsWith(".")) {
-            s = s.substring(0, s.length() - 1);
+           s = s.substring(0, s.length() - 1);
         }
         if (s.startsWith(".")) {
             s = s.substring(1, s.length());
-        }
+        } 
         return s;
     }
 }
