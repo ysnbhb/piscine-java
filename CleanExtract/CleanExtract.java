@@ -3,14 +3,14 @@ public class CleanExtract {
 
     public static String extract(String s) {
         String[] res = s.split("\\|");
-        if (res.length == 0) {
+        if (res.length <= 1) {
             return s;
         }
         String finale = clean(res[0]);
         for (int i = 1; i < res.length; i++) {
             String r = res[i].trim();
             if (r.startsWith(".")) {
-                finale += clean(r);
+                finale += clean(r) + " ";
             } else {
                 String[] all = r.split(" ");
                 for (String elem : all) {
