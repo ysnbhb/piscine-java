@@ -11,7 +11,7 @@ public class FileManager {
     public static void createFile(String fileName, String content) throws IOException {
         File file = new File(fileName);
         file.createNewFile();
-         try (OutputStream inputStream = new FileOutputStream(file)) {
+        try (OutputStream inputStream = new FileOutputStream(file)) {
             inputStream.write(content.getBytes());
             inputStream.close();
         }
