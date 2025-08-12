@@ -1,10 +1,11 @@
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class FileManager {
 
@@ -18,16 +19,9 @@ public class FileManager {
     }
 
     public static String getContentFile(String fileName) throws IOException {
-        try (InputStream inputStream = new FileInputStream(fileName)) {
-            int data;
-            byte[] buffer = new byte[4096];
-            String content = "";
-            while ((data = inputStream.read(buffer)) != -1) {
-                content += new String(buffer);
-            }
-            inputStream.close();
-            return content;
-        }
+        Path p = Paths.get(fileName);
+        return Files.readString(p);
+        
     }
 
     public static void deleteFile(String fileName) {
