@@ -9,12 +9,7 @@ public class FileManager {
 
     public static void createFile(String fileName, String content) throws IOException {
         File file = new File(fileName);
-
-        if (file.createNewFile()) {
-            System.out.println("File created: " + fileName);
-        } else {
-            System.out.println("File already exists: " + fileName);
-        }
+        file.createNewFile();
         try (FileWriter writer = new FileWriter(file)) {
             writer.write(content);
         }
