@@ -1,17 +1,19 @@
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 
 public class FileManager {
 
     public static void createFile(String fileName, String content) throws IOException {
         File file = new File(fileName);
         file.createNewFile();
-        try (FileWriter writer = new FileWriter(file)) {
-            writer.write(content);
+         try (OutputStream inputStream = new FileOutputStream(file)) {
+            inputStream.write(content.getBytes());
+            inputStream.close();
         }
     }
 

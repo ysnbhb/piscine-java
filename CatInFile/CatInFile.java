@@ -9,10 +9,10 @@ public class CatInFile {
         }
         byte[] data = System.in.readAllBytes();
         String file = args[0];
-            try (OutputStream inputStream = new FileOutputStream(file)) {
-                inputStream.write(data);
-                inputStream.close();
-            }
-        
+        try (OutputStream inputStream = new FileOutputStream(file)) {
+            inputStream.write(data);
+            inputStream.close();
+        }
+
     }
 }
