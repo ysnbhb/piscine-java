@@ -8,7 +8,7 @@ public class Cat {
             InputStream inputStream = new FileInputStream(filename);
             int data;
             while ((data = inputStream.read()) != -1) {
-                System.out.println(data);
+                System.out.print(data);
             }
             inputStream.close();
         }
