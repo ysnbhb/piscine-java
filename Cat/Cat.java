@@ -9,7 +9,7 @@ public class Cat {
                 int data;
                 byte[] buffer = new byte[4096];
                 while ((data = inputStream.read(buffer)) != -1) {
-                    System.out.print(data);
+                    System.out.write(buffer);
                 }
                 inputStream.close();
 
