@@ -22,6 +22,9 @@ public class Galaxy {
 
     public Map<String, Integer> computeMassRepartition() {
         Map<String, Integer> plan = new HashMap<>();
+        plan.put("Star", 0);
+        plan.put("Other", 0);
+        plan.put("Planet", 0);
         for (CelestialObject elem : celestialObjects) {
             String type;
             if (elem instanceof Star) {
@@ -31,7 +34,7 @@ public class Galaxy {
             } else {
                 type = "Other";
             }
-            plan.put(type, plan.getOrDefault(type, 0) + elem.getMass());
+            plan.put(type, plan.get(type) + elem.getMass());
         }
         return plan;
     }
