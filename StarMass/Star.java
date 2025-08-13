@@ -9,12 +9,13 @@ public class Star extends CelestialObject {
 
     }
 
-    public Star(String name, double x, double y, double z, double m) {
+    public Star(String name, double x, double y, double z, double m, int mass) {
         this.magnitude = m;
         this.name = name;
         this.x = x;
         this.y = y;
         this.z = z;
+        SetMass(mass);
     }
 
     public double getMagnitude() {
