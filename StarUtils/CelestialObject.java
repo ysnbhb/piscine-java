@@ -64,7 +64,7 @@ public class CelestialObject {
 
     @Override
     public String toString() {
-        return String.format("%s is positioned at (%f, %f, %f)", name, x, y, z);
+        return String.format("%s is positioned at (%.6f, %.6f, %.6f)", name, x, y, z);
     }
 
     @Override
