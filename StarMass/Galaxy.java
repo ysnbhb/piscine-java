@@ -23,8 +23,19 @@ public class Galaxy {
     public Map<String, Integer> computeMassRepartition() {
         Map<String, Integer> plan = new HashMap<>();
         for (CelestialObject elem : celestialObjects) {
-            plan.put(elem.name, plan.getOrDefault(elem, 0) + elem.getMass());
+            String type;
+            if (elem instanceof Star) {
+                type = "Star";
+            } else if (elem instanceof Planet) {
+                type = "Planet";
+            } else {
+                type = "Other";
+            }
+            plan.put(type, plan.getOrDefault(type, 0) + elem.getMass());
         }
         return plan;
     }
 }
+
+// List of celestials object should contains {Star=485039, Planet=68518, Other=3406} 
+// but was {Mercure=3313, Mars=43, Betelgeuse=43849, Lune=123, Venus=54213, Naboo=5454, Tatooine=5495, Charron=3283, Bellatrix=1232}

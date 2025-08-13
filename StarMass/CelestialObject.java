@@ -3,7 +3,7 @@ import java.util.Objects;
 
 public class CelestialObject {
 
-    private int mass;
+    private int  mass ;
     public double x;
     public double y;
     public double z;
