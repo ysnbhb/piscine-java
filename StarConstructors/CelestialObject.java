@@ -7,6 +7,7 @@ public class CelestialObject {
     public String name;
 
     public CelestialObject() {
+        this.name = "Soleil";
     }
 
     public CelestialObject(String name, double x, double y, double z) {
