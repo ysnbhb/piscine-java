@@ -1,4 +1,6 @@
 
+import java.util.Objects;
+
 public class Star extends CelestialObject {
 
     private double magnitude;
@@ -23,11 +25,29 @@ public class Star extends CelestialObject {
         this.magnitude = magnitude;
     }
 
-    public boolean equals(Star s) {
-        return super.equals(s) && s.magnitude == this.magnitude;
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+
+        }
+        if (!(obj instanceof Star)) {
+            return false;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        Star other = (Star) obj;
+        return Double.compare(this.magnitude, other.magnitude) == 0;
     }
+
     @Override
     public String toString() {
         return String.format("%s shines at the %.3f magnitude", this.name, this.magnitude);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this);
     }
 }
