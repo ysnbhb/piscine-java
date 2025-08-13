@@ -35,8 +35,8 @@ public class Planet extends CelestialObject {
         if (!super.equals(obj)) {
             return false;
         }
-        Star other = (Star) obj;
-        return centerStar.equals(other);
+        Planet other = (Planet) obj;
+        return centerStar.equals(other.centerStar);
     }
 
     @Override
