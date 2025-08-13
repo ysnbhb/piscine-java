@@ -1,4 +1,6 @@
 
+import java.util.Objects;
+
 public class CelestialObject {
 
     public double x;
@@ -65,8 +67,24 @@ public class CelestialObject {
         return String.format("%s is positioned at (%f, %f, %f)", name, x, y, z);
     }
 
-    public boolean equals(CelestialObject c) {
-        return this.toString().equals(c.toString());
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        CelestialObject that = (CelestialObject) obj;
+        return Double.compare(that.x, x) == 0
+                && Double.compare(that.y, y) == 0
+                && Double.compare(that.z, z) == 0
+                && Objects.equals(name, that.name);
     }
-    
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, x, y, z);
+    }
+
 }
