@@ -29,7 +29,7 @@ public class CelestialObject {
         return this.mass;
     }
 
-    public void SetMass(int m) {
+    public void setMass(int m) {
         this.mass = m;
     }
 

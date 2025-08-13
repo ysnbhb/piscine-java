@@ -15,7 +15,7 @@ public class Star extends CelestialObject {
         this.x = x;
         this.y = y;
         this.z = z;
-        SetMass(mass);
+        setMass(mass);
     }
 
     public double getMagnitude() {
