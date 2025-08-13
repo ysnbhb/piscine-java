@@ -47,6 +47,6 @@ public class Planet extends CelestialObject {
     @Override
     public String toString() {
         double distanceWithCenterStar = CelestialObject.getDistanceBetween(this, centerStar);
-        return getName() + " circles around " + centerStar.getName() + " at the " + distanceWithCenterStar + " AU";
+        return String.format("%s circles around %s at the %.3f AU", getName(), centerStar.getName(), distanceWithCenterStar);
     }
 }
