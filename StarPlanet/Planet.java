@@ -1,0 +1,52 @@
+
+import java.util.Objects;
+
+public class Planet extends CelestialObject {
+
+    private Star centerStar;
+
+    public Planet() {
+        super();
+        centerStar = new Star();
+    }
+
+    public Planet(String name, double x, double y, double z, Star s) {
+        super(name, x, y, z);
+        centerStar = s;
+    }
+
+    public Star getCenterStar() {
+        return centerStar;
+    }
+
+    public void setCenterStar(Star s) {
+        centerStar = s;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+
+        }
+        if (!(obj instanceof Planet)) {
+            return false;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        Star other = (Star) obj;
+        return centerStar.equals(other);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, x, y, z, centerStar);
+    }
+
+    @Override
+    public String toString() {
+        double distanceWithCenterStar = CelestialObject.getDistanceBetween(this, centerStar);
+        return getName() + " circles around " + centerStar.getName() + " at the " + distanceWithCenterStar + " AU";
+    }
+}
