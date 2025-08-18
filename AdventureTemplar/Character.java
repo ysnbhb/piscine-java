@@ -2,7 +2,7 @@
 import java.util.LinkedList;
 import java.util.List;
 
-public class Character {
+abstract  public class Character {
 
     private final int maxHealth;
     private int currentHealth;
