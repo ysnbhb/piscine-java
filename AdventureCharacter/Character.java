@@ -12,6 +12,18 @@ public class Character {
 
     }
 
+    public int getMaxHeath() {
+        return maxHealth;
+    }
+
+    public int getCurrentHealth() {
+        return currentHealth;
+    }
+
+    public String getName() {
+        return name;
+    }
+
     @Override
     public String toString() {
         if (currentHealth <= 0) {
