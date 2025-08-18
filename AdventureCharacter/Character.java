@@ -21,12 +21,11 @@ public class Character {
     }
 
     public static Character fight(Character c, Character d) {
-        c.attack(d);
-        if (d.getCurrentHealth() == 0) {
-            return c;
+        while (c.currentHealth == 0 || d.currentHealth == 0) {
+            c.attack(d);
+            d.attack(c);
+
         }
-        System.err.println(d.toString());
-        d.attack(c);
         if (c.getCurrentHealth() > d.getCurrentHealth()) {
             d.kill();
             return c;
