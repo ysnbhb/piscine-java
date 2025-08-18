@@ -22,6 +22,9 @@ public class Character {
 
     public static Character fight(Character c, Character d) {
         c.attack(d);
+        if (d.getCurrentHealth() == 0) {
+            return c;
+        }
         d.attack(c);
         if (c.getCurrentHealth() > d.getCurrentHealth()) {
             d.kill();
