@@ -16,18 +16,12 @@ public class Character {
         allCharacters.add(this);
     }
 
-    private void kill() {
-        this.currentHealth = 0;
-    }
-
     public static Character fight(Character c, Character d) {
         c.attack(d);
         d.attack(c);
         if (c.getCurrentHealth() > d.getCurrentHealth()) {
-            d.kill();
             return c;
         } else {
-            c.kill();
             return d;
         }
     }
@@ -51,7 +45,6 @@ public class Character {
         return maxHealth;
     }
 
-
     public int getCurrentHealth() {
         return currentHealth;
     }
@@ -69,11 +62,7 @@ public class Character {
     }
 
     public void takeDamage(int damage) {
-        if (currentHealth == 0 || damage > currentHealth) {
-            damage = currentHealth;
-        }
-        
-        currentHealth -= damage;
+        this.currentHealth = Math.max(0, currentHealth - damage);
     }
 
     public void attack(Character c) {
