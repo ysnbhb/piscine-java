@@ -1,13 +1,15 @@
+
 public class Character {
 
     public final int maxHealth;
     public int currentHealth;
-    public final String name;
+    private final String name;
 
     public Character(String name, int maxHealth) {
         this.maxHealth = maxHealth;
         this.name = name;
         this.currentHealth = this.maxHealth;
+
     }
 
     public int getMaxHealth() {
@@ -31,7 +33,10 @@ public class Character {
     }
 
     public void takeDamage(int damage) {
-        currentHealth = Math.max(0, currentHealth - damage);
+        if (currentHealth == 0 || damage > currentHealth) {
+            damage = currentHealth;
+        }
+        currentHealth -= damage;
     }
 
     public void attack(Character c) {
