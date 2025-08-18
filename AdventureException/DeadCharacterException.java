@@ -1,0 +1,17 @@
+
+public class DeadCharacterException extends Exception {
+
+    private Character character;
+
+    public DeadCharacterException(Character character) {
+        this.character = character;
+    }
+
+    public  String getMessage() {
+        if (character instanceof  Sorcerer) {
+            return  String.format("The sorcerer %s is dead", character.getMaxHealth());
+            
+        } else {
+        }
+    }
+}

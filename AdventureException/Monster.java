@@ -1,0 +1,33 @@
+
+public class Monster extends Character {
+
+    private Weapon weapon;
+
+    public Monster(String name, int maxHealth, Weapon weapon) {
+        super(name, maxHealth);
+        this.weapon = weapon;
+    }
+
+    @Override
+    public String toString() {
+        int health = this.getCurrentHealth();
+        if (health == 0) {
+            return String.format("%s is a monster and is dead%s", this.getName(), (weapon != null) ? String.format(". He has the weapon %s", (weapon.toString())) : "");
+        }
+        return String.format("%s is a monster with %d HP.%s", this.getName(), health, (weapon != null) ? String.format(" He has the weapon %s", (weapon.toString())) : "");
+    }
+
+    public void attack(Character c) {
+        if (weapon != null) {
+            c.takeDamage(weapon.getDamage());
+        } else {
+
+            c.takeDamage(7);
+        }
+    }
+
+    public void takeDamage(int damage) {
+        double d = damage * 0.8;
+        sumHealth((int) Math.round(d));
+    }
+}
