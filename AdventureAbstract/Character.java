@@ -3,7 +3,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 abstract public class Character {
-
     private final int maxHealth;
     private int currentHealth;
     private final String name;
