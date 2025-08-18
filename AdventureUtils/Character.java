@@ -7,7 +7,7 @@ public class Character {
     private final int maxHealth;
     private int currentHealth;
     private final String name;
-    private final static List<Character> allCharacters = new LinkedList<>();
+    private static List<Character> allCharacters = new LinkedList<>();
 
     public Character(String name, int maxHealth) {
         this.maxHealth = maxHealth;
