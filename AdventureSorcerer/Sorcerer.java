@@ -17,7 +17,7 @@ public class Sorcerer extends Character implements Healer {
     }
 
     public String toString() {
-        if (healCapacity == 0) {
+        if (getCurrentHealth() == 0) {
             return String.format("%s is a sorcerer with %d HP. It can heal %s HP.", getName(), getCurrentHealth(), healCapacity);
         } else {
 
