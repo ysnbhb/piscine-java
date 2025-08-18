@@ -20,7 +20,7 @@ abstract public class Character {
         this.currentHealth = Math.max(0, currentHealth - damage);
     }
 
-    void setCurrentHealth(int currentHealth) {
+    protected void setCurrentHealth(int currentHealth) {
         this.currentHealth = currentHealth;
     }
 
