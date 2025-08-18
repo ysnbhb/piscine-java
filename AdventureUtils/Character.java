@@ -72,6 +72,7 @@ public class Character {
         if (currentHealth == 0 || damage > currentHealth) {
             damage = currentHealth;
         }
+        
         currentHealth -= damage;
     }
 
