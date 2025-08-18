@@ -25,6 +25,10 @@ abstract public class Character {
         add(this);
     }
 
+    public Weapon getWeapon() {
+        return weapon;
+    }
+
     public void sumHealth(int damage) {
         this.currentHealth = Math.max(0, currentHealth - damage);
     }
