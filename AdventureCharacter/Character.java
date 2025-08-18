@@ -7,8 +7,8 @@ public class Character {
 
     public Character(String name, int maxHealth) {
         this.maxHealth = maxHealth;
-        currentHealth = maxHealth;
         this.name = name;
+        this.currentHealth = this.maxHealth;
 
     }
 
