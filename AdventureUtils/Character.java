@@ -29,7 +29,7 @@ public class Character {
     public static String printStatus() {
         String res = "------------------------------------------\n";
         if (allCharacters == null || allCharacters.isEmpty()) {
-            res += " Nobody 's fighting right now !\n";
+            res += "Nobody's fighting right now !\n";
             res += "------------------------------------------\n";
         } else {
             res += "Characters currently fighting :\n";
