@@ -51,6 +51,7 @@ public class Character {
         return maxHealth;
     }
 
+
     public int getCurrentHealth() {
         return currentHealth;
     }
