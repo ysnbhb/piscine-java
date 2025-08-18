@@ -36,13 +36,13 @@ public class Character {
         String res = "------------------------------------------\n";
         if (allCharacters == null || allCharacters.isEmpty()) {
             res += " Nobody 's fighting right now !\n";
-            res += "------------------------------------------";
+            res += "------------------------------------------\n";
         } else {
             res += "Characters currently fighting :\n";
             for (Character elem : allCharacters) {
                 res += " - " + elem.toString() + "\n";
             }
-            res += "------------------------------------------";
+            res += "------------------------------------------\n";
         }
         return res;
     }
