@@ -1,15 +1,16 @@
-
 public class main {
 
     public static void main(String[] args) {
-        String r = """
-                ------------------------------------------
-                Nobody's fighting right now !
-                ------------------------------------------
-                """;
-        String a = Character.printStatus();
-        System.err.println(a.equals(r));
-        System.err.println(a);
-        System.err.println(r);
+        System.out.println(Character.printStatus());
+
+        Character aragorn = new Character("Aragorn", 50);
+        Character uruk = new Character("Uruk", 44);
+
+        System.out.println(Character.printStatus());
+
+        Character winner = Character.fight(aragorn, uruk);
+
+        System.out.println(winner.toString());
+        System.out.println(Character.printStatus());
     }
 }

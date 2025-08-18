@@ -17,8 +17,10 @@ public class Character {
     }
 
     public static Character fight(Character c, Character d) {
-        c.attack(d);
-        d.attack(c);
+        while (c.currentHealth != 0 && d.currentHealth != 0) {
+            c.attack(d);
+            d.attack(c);
+        }
         if (c.getCurrentHealth() > d.getCurrentHealth()) {
             return c;
         } else {
