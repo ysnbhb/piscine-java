@@ -25,6 +25,7 @@ public class Character {
         if (d.getCurrentHealth() == 0) {
             return c;
         }
+        System.err.println(d.toString());
         d.attack(c);
         if (c.getCurrentHealth() > d.getCurrentHealth()) {
             d.kill();
@@ -78,6 +79,9 @@ public class Character {
     }
 
     public void attack(Character c) {
+        if (this.currentHealth < 0) {
+            return;
+        }
         c.takeDamage(9);
     }
 }

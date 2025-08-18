@@ -75,6 +75,9 @@ public class Character {
     }
 
     public void attack(Character c) {
+        if (this.currentHealth <= 0) {
+            return;
+        }
         c.takeDamage(9);
     }
 }

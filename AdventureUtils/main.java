@@ -4,7 +4,7 @@ public class main {
         System.out.println(Character.printStatus());
 
         Character aragorn = new Character("Aragorn", 20);
-        Character uruk = new Character("Uruk", 15);
+        Character uruk = new Character("Uruk", 8);
 
         System.out.println(Character.printStatus());
 
