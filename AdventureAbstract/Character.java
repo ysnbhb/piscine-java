@@ -20,6 +20,10 @@ abstract public class Character {
         this.currentHealth = Math.max(0, currentHealth - damage);
     }
 
+    public void setCurrentHealth(int currentHealth) {
+        this.currentHealth = currentHealth;
+    }
+
     public void addToHealth(int c) {
         this.currentHealth = Math.min(maxHealth, currentHealth + c);
     }
