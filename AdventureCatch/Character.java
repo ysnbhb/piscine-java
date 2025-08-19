@@ -45,10 +45,14 @@ abstract public class Character {
         allCharacters.add(c);
     }
 
-    public static Character fight(Character c, Character d) throws DeadCharacterException {
+    public static Character fight(Character c, Character d) {
         while (c.currentHealth != 0 && d.currentHealth != 0) {
-            c.attack(d);
-            d.attack(c);
+            try {
+                c.attack(d);
+                d.attack(c);
+            } catch (DeadCharacterException e) {
+                e.printStackTrace();
+            }
         }
         if (c.getCurrentHealth() > d.getCurrentHealth()) {
             return c;
