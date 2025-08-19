@@ -7,11 +7,16 @@ public class DeadCharacterException extends Exception {
         this.character = character;
     }
 
-    public  String getMessage() {
-        if (character instanceof  Sorcerer) {
-            return  String.format("The sorcerer %s is dead", character.getMaxHealth());
-            
+    public String getMessage() {
+        if (character instanceof Sorcerer) {
+            return String.format("The sorcerer %s is dead", character.getName());
+
+        } else if (character instanceof Templar) {
+            return String.format("The templar %s is dead", character.getName());
+        } else if (character instanceof Monster) {
+            return String.format("The Monster %s is dead", character.getName());
         } else {
+            return "";
         }
     }
 }
