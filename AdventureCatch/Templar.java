@@ -38,6 +38,9 @@ public class Templar extends Character implements Healer, Tank {
     public void attack(Character c) throws DeadCharacterException {
         heal(this);
         if (c.getCurrentHealth() == 0) {
+            throw new DeadCharacterException(c);
+        }
+        if (getCurrentHealth() == 0) {
             throw new DeadCharacterException(this);
         }
         if (weapon != null) {

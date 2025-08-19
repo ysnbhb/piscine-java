@@ -18,12 +18,15 @@ public class Monster extends Character {
     }
 
     public void attack(Character c) throws DeadCharacterException {
+        if (c.getCurrentHealth() == 0) {
+            throw new DeadCharacterException(c);
+        }
+        if (getCurrentHealth() == 0) {
+            throw new DeadCharacterException(this);
+        }
         if (weapon != null) {
             c.takeDamage(weapon.getDamage());
         } else {
-            if (c.getCurrentHealth() == 0) {
-                throw new DeadCharacterException(this);
-            }
             c.takeDamage(7);
         }
     }
