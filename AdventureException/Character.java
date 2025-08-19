@@ -45,7 +45,7 @@ abstract public class Character {
         allCharacters.add(c);
     }
 
-    public static Character fight(Character c, Character d) {
+    public static Character fight(Character c, Character d) throws DeadCharacterException {
         while (c.currentHealth != 0 && d.currentHealth != 0) {
             c.attack(d);
             d.attack(c);
@@ -92,7 +92,7 @@ abstract public class Character {
         return String.format("%s : %d/%d", name, currentHealth, maxHealth);
     }
 
-    abstract public void takeDamage(int damage);
+    abstract public void takeDamage(int damage) throws DeadCharacterException;
 
-    abstract public void attack(Character c);
+    abstract public void attack(Character c) throws DeadCharacterException;
 }

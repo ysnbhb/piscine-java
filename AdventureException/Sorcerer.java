@@ -14,7 +14,10 @@ public class Sorcerer extends Character implements Healer {
         return healCapacity;
     }
 
-    public void heal(Character character) {
+    public void heal(Character character) throws DeadCharacterException {
+        if (getCurrentHealth() == 0) {
+            throw new DeadCharacterException(this);
+        }
         character.addToHealth(healCapacity);
     }
 
@@ -22,11 +25,11 @@ public class Sorcerer extends Character implements Healer {
         if (getCurrentHealth() != 0) {
             return String.format("%s is a sorcerer with %d HP. It can heal %s HP.%s", getName(), getCurrentHealth(), healCapacity, (weapon != null) ? String.format(" He has the weapon %s", (weapon.toString())) : "");
         } else {
-            return String.format("%s is a dead sorcerer. So bad, it could heal %d HP.%s", getName(), healCapacity , (weapon != null) ? String.format(" He has the weapon %s", (weapon.toString())) : "");
+            return String.format("%s is a dead sorcerer. So bad, it could heal %d HP.%s", getName(), healCapacity, (weapon != null) ? String.format(" He has the weapon %s", (weapon.toString())) : "");
         }
     }
 
-    public void attack(Character c) {
+    public void attack(Character c) throws DeadCharacterException {
         heal(this);
         if (weapon != null) {
             c.takeDamage(weapon.getDamage());
@@ -35,7 +38,10 @@ public class Sorcerer extends Character implements Healer {
         }
     }
 
-    public void takeDamage(int damage) {
+    public void takeDamage(int damage) throws DeadCharacterException {
+        if (getCurrentHealth() == 0) {
+            throw new DeadCharacterException(this);
+        }
         sumHealth(damage);
     }
 }

@@ -15,7 +15,10 @@ public class Templar extends Character implements Healer, Tank {
         return healCapacity;
     }
 
-    public void heal(Character character) {
+    public void heal(Character character) throws DeadCharacterException {
+        if (getCurrentHealth() == 0) {
+            throw new DeadCharacterException(this);
+        }
         character.addToHealth(healCapacity);
     }
 
@@ -32,7 +35,7 @@ public class Templar extends Character implements Healer, Tank {
         }
     }
 
-    public void attack(Character c) {
+    public void attack(Character c) throws DeadCharacterException {
         heal(this);
         if (weapon != null) {
             c.takeDamage(weapon.getDamage());
@@ -42,8 +45,11 @@ public class Templar extends Character implements Healer, Tank {
         }
     }
 
-    public void takeDamage(int damage) {
+    public void takeDamage(int damage) throws DeadCharacterException {
         int d = Math.max(0, damage - shield);
+        if (getCurrentHealth() == 0) {
+            throw new DeadCharacterException(this);
+        }
         sumHealth(d);
     }
 }
