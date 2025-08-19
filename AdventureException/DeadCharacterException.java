@@ -7,6 +7,7 @@ public class DeadCharacterException extends Exception {
         this.character = character;
     }
 
+    @Override
     public String getMessage() {
         if (character instanceof Sorcerer) {
             return String.format("The sorcerer %s is dead", character.getName());
