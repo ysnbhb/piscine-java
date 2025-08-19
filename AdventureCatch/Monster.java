@@ -21,7 +21,9 @@ public class Monster extends Character {
         if (weapon != null) {
             c.takeDamage(weapon.getDamage());
         } else {
-
+            if (c.getCurrentHealth() == 0) {
+                throw new DeadCharacterException(this);
+            }
             c.takeDamage(7);
         }
     }
